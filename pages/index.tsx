@@ -1,3 +1,5 @@
+/* NOTE! THE HOME PAGE IS AN EXACT COPY OF clips.tsx */
+
 import React, { Component, Fragment } from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
@@ -7,9 +9,10 @@ import Meta from '~/components/Meta/Meta'
 import config from '~/config'
 import { convertToNowPlayingItem } from '~/lib/nowPlayingItem'
 import { clone, cookieGetQuery } from '~/lib/utility'
-import { pageIsLoading, pagesSetQueryState, playerQueueLoadSecondaryItems
-  } from '~/redux/actions'
-import { getCategoriesByQuery, getEpisodesByQuery, getMediaRefsByQuery } from '~/services'
+import {
+  pageIsLoading, pagesSetQueryState, playerQueueLoadSecondaryItems
+} from '~/redux/actions'
+import { getCategoriesByQuery, getMediaRefsByQuery } from '~/services'
 const { BASE_URL } = config()
 
 type Props = {
@@ -31,7 +34,7 @@ type Props = {
 
 type State = {}
 
-const kPageKey = 'home'
+const kPageKey = 'clips'
 
 class Home extends Component<Props, State> {
 
@@ -51,44 +54,27 @@ class Home extends Component<Props, State> {
     const categoryId = query.categoryId || currentPage.categoryId || localStorageQuery.categoryId
     const queryFrom = currentPage.queryFrom || query.from || (query.categoryId && 'from-category') || localStorageQuery.from || (user && user.id ? 'subscribed-only' : 'all-podcasts')
     const queryPage = (queryRefresh && 1) || currentPage.queryPage || query.page || 1
-    let querySort = currentPage.querySort || query.sort || localStorageQuery.sort || (user && user.id ? 'most-recent' : 'top-past-week')
+    const querySort = currentPage.querySort || query.sort || localStorageQuery.sort || 'top-past-week'
     const queryType = (queryRefresh && query.type) || currentPage.queryType || query.type ||
-      localStorageQuery.type || (user && user.id ? 'episodes' : 'clips')
+      localStorageQuery.type || 'clips'
     let podcastId = ''
 
-    if (queryRefresh) {
-      querySort = queryType === 'episodes' ? (user && user.id ? 'most-recent' : 'top-past-week') : 'top-past-week'
-    }
 
     if (queryFrom === 'subscribed-only') {
       podcastId = user.subscribedPodcastIds
     }
 
     if (Object.keys(currentPage).length === 0 || queryRefresh) {
-      let results
+      const results = await getMediaRefsByQuery({
+        from: queryFrom,
+        includePodcast: true,
+        page: queryPage,
+        ...(podcastId ? { podcastId } : {}),
+        sort: querySort,
+        type: queryType,
+        ...(categoryId ? { categories: categoryId } : {}),
+      })
 
-      if (queryType === 'episodes') {
-        results = await getEpisodesByQuery({
-          from: queryFrom,
-          page: queryPage,
-          ...(podcastId ? { podcastId } : {}),
-          sort: querySort,
-          type: queryType,
-          ...(categoryId ? { categories: categoryId } : {}),
-          includePodcast: true
-        })
-      } else {
-        results = await getMediaRefsByQuery({
-          from: queryFrom,
-          includePodcast: true,
-          page: queryPage,
-          ...(podcastId ? { podcastId } : {}),
-          sort: querySort,
-          type: queryType,
-          ...(categoryId ? { categories: categoryId } : {}),
-        })
-      }
-      
       const listItems = results.data[0].map(x => convertToNowPlayingItem(x, null, null)) || []
       const nowPlayingItemIndex = listItems.map((x) => x.clipId).indexOf(nowPlayingItem && nowPlayingItem.clipId)
       const queuedListItems = clone(listItems)
@@ -97,7 +83,7 @@ class Home extends Component<Props, State> {
       }
 
       store.dispatch(playerQueueLoadSecondaryItems(queuedListItems))
-      
+
       store.dispatch(pagesSetQueryState({
         pageKey: kPageKey,
         categoryId,
@@ -109,7 +95,7 @@ class Home extends Component<Props, State> {
         queryType,
       }))
     }
-    
+
     store.dispatch(pageIsLoading(false))
 
     const meta = {
@@ -118,8 +104,10 @@ class Home extends Component<Props, State> {
       title: 'Podverse - Create podcast highlights. Sync your podcasts across iOS, Android, and web. Open source technology.'
     }
 
-    return { allCategories, lastScrollPosition, meta, pageKey: kPageKey, queryFrom, queryPage, querySort,
-      queryType }
+    return {
+      allCategories, lastScrollPosition, meta, pageKey: kPageKey, queryFrom, queryPage, querySort,
+      queryType
+    }
   }
 
   constructor(props) {
@@ -137,8 +125,8 @@ class Home extends Component<Props, State> {
 
   render() {
     const { allCategories, categoryId, meta, pagesSetQueryState, queryFrom, queryPage, querySort, queryType
-      } = this.props
-    
+    } = this.props
+
     return (
       <Fragment>
         <Meta
@@ -151,6 +139,7 @@ class Home extends Component<Props, State> {
           title={meta.title}
           twitterDescription={meta.description}
           twitterTitle={meta.title} />
+        <h3>Clips</h3>
         <MediaListCtrl
           adjustTopPosition
           allCategories={allCategories}
