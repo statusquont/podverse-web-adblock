@@ -17,7 +17,6 @@ export const LoginModal = (props: Props) => {
 
   const _handleLogin = async () => {
     try {
-      console.log('hello', email, password)
       await loginService(email, password)
       window.location.reload()
     } catch (error) {
@@ -86,6 +85,7 @@ export const LoginModal = (props: Props) => {
       <div className='submit-buttons'>
         <ButtonRectangle
           label={t('Cancel')}
+          onClick={_onRequestClose}
           type='secondary' />
         <ButtonRectangle
           label={t('Submit')}
