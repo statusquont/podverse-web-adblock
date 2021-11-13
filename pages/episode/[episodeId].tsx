@@ -167,11 +167,11 @@ export const getServerSideProps: GetServerSideProps = async (ctx) => {
 
   const userInfo = await getServerSideAuthenticatedUserInfo(cookies)
 
-  const serverClipsFilterSort = PV.Filters.sort._topPastYear
-  const serverClipsFilterPage = 1
-
   const episodeResponse = await getEpisodeById(episodeId)
   const serverEpisode = episodeResponse.data
+
+  const serverClipsFilterSort = PV.Filters.sort._topPastYear
+  const serverClipsFilterPage = 1
 
   const clipsResponse = await getMediaRefsByQuery({
     episodeId,
