@@ -17,7 +17,6 @@ export const PlayerAPIAudio = (props: Props) => {
   const { currentNowPlayingItem } = player
 
   useEffect(() => {
-    console.log('useEffect')
     audioInitialize()
   }, [])
 
@@ -38,7 +37,6 @@ export const PlayerAPIAudio = (props: Props) => {
   }
 
   const _onLoadedMetaData = async () => {
-    console.log('PlayerAPIAudio _onLoadedMetaData')
     if (currentNowPlayingItem.clipStartTime) {
       audioSeekTo(currentNowPlayingItem.clipStartTime)
     }
