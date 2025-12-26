@@ -119,3 +119,7 @@ yarn-error.log*
 
 # Sentry
 .sentryclirc
+
+# Large podcast audio test fixtures
+public/test-podcasts/*.mp3
+
