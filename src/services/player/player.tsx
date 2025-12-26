@@ -39,6 +39,10 @@ import {
   videoSetPlaybackSpeed,
   videoUnmute
 } from './playerVideo'
+import { extractEpisodeKeyFromNowPlayingItem } from '../adSegments/adSegmentIdentity'
+import { fixtureAdSegmentProvider } from '../adSegments/adSegmentFixtureProvider'
+import { mergeAdSegments } from '../adSegments/adSegmentMerge'
+import { initializeAdSkipForEpisode, resetAdSkipState } from './playerAdSkip'
 
 const parsePlayerSettingsCookie = (playerSettingsString: string) => {
   let playerSettings = null
@@ -336,6 +340,20 @@ export const playerLoadNowPlayingItem = async (
     /* Set playback speed right after the item loads, since loading a new item can clear it. */
     const playSpeed = playerGetCurrentPlaybackSpeed()
     playerSetPlaybackSpeed(playSpeed)
+
+    /* Load ad segments for this episode */
+    try {
+      const episodeKey = extractEpisodeKeyFromNowPlayingItem(nowPlayingItem)
+      const adSegments = await fixtureAdSegmentProvider.fetchAdSegments(episodeKey)
+      const mergedAdSegments = mergeAdSegments(adSegments)
+      initializeAdSkipForEpisode(mergedAdSegments)
+
+      console.log(`[AdSegments] Loaded ${adSegments.length} ad segments (merged to ${mergedAdSegments.length}) for episode: ${episodeKey}`)
+    } catch (error) {
+      console.warn('[AdSegments] Failed to load ad segments:', error)
+      // Initialize with empty segments on error
+      initializeAdSkipForEpisode([])
+    }
   } catch (error) {
     console.log('playerLoadNowPlayingItem service error', error)
   }
@@ -368,6 +386,7 @@ const playerClearPreviousItemState = () => {
 const playerClearTimeIntervals = () => {
   clearClipEndTimeListenerInterval()
   clearChapterUpdateInterval()
+  resetAdSkipState()
 }
 
 /*

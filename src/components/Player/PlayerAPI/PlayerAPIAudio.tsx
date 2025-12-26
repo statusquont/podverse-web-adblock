@@ -3,9 +3,10 @@ import { createRef, useEffect } from 'react'
 import { unstable_batchedUpdates } from 'react-dom'
 import { retrieveLatestChaptersForEpisodeId } from '~/services/mediaRef'
 import { playerGetDuration, playerUpdateDuration, playerUpdatePlaybackPosition } from '~/services/player/player'
-import { audioInitialize, audioSeekTo } from '~/services/player/playerAudio'
+import { audioInitialize, audioSeekTo, audioGetPosition } from '~/services/player/playerAudio'
 import { enrichChapterDataForPlayer, handleChapterUpdateInterval } from '~/services/player/playerChapters'
 import { generateChapterFlagPositions, setClipFlagPositions } from '~/services/player/playerFlags'
+import { handlePlayerTimeUpdate } from '~/services/player/playerAdSkip'
 import { addOrUpdateHistoryItemOnServer } from '~/services/userHistoryItem'
 import { OmniAuralState } from '~/state/omniauralState'
 
@@ -80,6 +81,10 @@ export const PlayerAPIAudio = (props: Props) => {
       playerUpdatePlaybackPosition()
       playerUpdateDuration()
       handleChapterUpdateInterval()
+
+      // Ad skip logic: check if current playback position is in an ad segment
+      const currentTime = audioGetPosition()
+      handlePlayerTimeUpdate(currentTime, audioSeekTo)
     })
   }
 

@@ -1,0 +1,36 @@
+{
+  "episodeKey": "ec8b4655-cb61-4d69-87ee-dbdba77c0a62",
+  "feedUrl": "https://feeds.fountain.fm/UZSKQcrOnhqYS1JopxGg",
+  "enclosureUrl": "https://feeds.fountain.fm/UZSKQcrOnhqYS1JopxGg/items/RpJavE7EEgZNW5hpgUDJ/files/AUDIO---DEFAULT---dcfdc6d6-489e-4ac7-b9a4-5629cc632395.mp3",
+  "pubDate": "Tue, 16 Dec 2025 15:17:55 GMT",
+  "adSegments": [
+    {
+      "id": "ad-test1-001",
+      "startTime": 2,
+      "endTime": 60,
+      "description": "Pre-roll ad - What Bitcoin Did episode (00:00:02 - 00:01:00)",
+      "taggerPubkey": "npub1tester1abc123",
+      "taggedAt": 1734361075,
+      "confidence": 95
+    },
+    {
+      "id": "ad-test1-002",
+      "startTime": 669,
+      "endTime": 815,
+      "description": "Mid-roll sponsor read #1 (00:11:09 - 00:13:35)",
+      "taggerPubkey": "npub1tester2def456",
+      "taggedAt": 1734361100,
+      "confidence": 90
+    },
+    {
+      "id": "ad-test1-003",
+      "startTime": 2263,
+      "endTime": 2403,
+      "description": "Mid-roll sponsor read #2 (00:37:43 - 00:40:03)",
+      "taggerPubkey": "npub1tester3ghi789",
+      "taggedAt": 1734361200,
+      "confidence": 88
+    }
+  ],
+  "chapters": []
+}

@@ -1,0 +1,36 @@
+{
+  "episodeKey": "b47746b8-daa3-11f0-b08a-233a79f7667c",
+  "feedUrl": "https://feeds.megaphone.fm/PPLLC8974708240",
+  "enclosureUrl": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/traffic.megaphone.fm/PPLLC1896786790.mp3?updated=1765909572",
+  "pubDate": "Wed, 17 Dec 2025 01:00:00 -0000",
+  "adSegments": [
+    {
+      "id": "ad-test3-001",
+      "startTime": 50,
+      "endTime": 88,
+      "description": "Pre-roll ad - TIP episode (00:00:50 - 00:01:28)",
+      "taggerPubkey": "npub1tester1abc123",
+      "taggedAt": 1734400800,
+      "confidence": 93
+    },
+    {
+      "id": "ad-test3-002",
+      "startTime": 963,
+      "endTime": 1198,
+      "description": "Mid-roll sponsor #1 (00:16:03 - 00:19:58)",
+      "taggerPubkey": "npub1tester2def456",
+      "taggedAt": 1734400900,
+      "confidence": 90
+    },
+    {
+      "id": "ad-test3-003",
+      "startTime": 1922,
+      "endTime": 2133,
+      "description": "Mid-roll sponsor #2 (00:32:02 - 00:35:33)",
+      "taggerPubkey": "npub1tester3ghi789",
+      "taggedAt": 1734401000,
+      "confidence": 88
+    }
+  ],
+  "chapters": []
+}

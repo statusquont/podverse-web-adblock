@@ -1,0 +1,32 @@
+{
+  "profiles": [
+    {
+      "pubkey": "npub1tester1abc123",
+      "displayName": "Test Tagger 1",
+      "avatarUrl": "https://via.placeholder.com/150/0000FF/808080?text=T1",
+      "about": "First test tagger for POC ad segment demonstration",
+      "reputation": 95
+    },
+    {
+      "pubkey": "npub1tester2def456",
+      "displayName": "Test Tagger 2",
+      "avatarUrl": "https://via.placeholder.com/150/FF0000/FFFFFF?text=T2",
+      "about": "Second test tagger with high reputation",
+      "reputation": 88
+    },
+    {
+      "pubkey": "npub1tester3ghi789",
+      "displayName": "Community Helper",
+      "avatarUrl": "https://via.placeholder.com/150/00FF00/000000?text=CH",
+      "about": "Helpful community member tagging ads",
+      "reputation": 75
+    },
+    {
+      "pubkey": "npub1anonymous",
+      "displayName": "",
+      "avatarUrl": "",
+      "about": "Anonymous tagger with no profile",
+      "reputation": 50
+    }
+  ]
+}

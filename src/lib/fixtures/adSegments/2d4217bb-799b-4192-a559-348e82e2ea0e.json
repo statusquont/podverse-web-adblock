@@ -1,0 +1,36 @@
+{
+  "episodeKey": "2d4217bb-799b-4192-a559-348e82e2ea0e",
+  "feedUrl": "https://feeds.fountain.fm/ZwwaDULvAj0yZvJ5kdB9/",
+  "enclosureUrl": "https://feeds.fountain.fm/ZwwaDULvAj0yZvJ5kdB9/items/oQBhreJIa5P98Zh0AUmh/files/AUDIO---DEFAULT---34eb3a45-d135-453e-a790-58a744da35ba.mp3",
+  "pubDate": "Mon, 22 Dec 2025 15:28:48 GMT",
+  "adSegments": [
+    {
+      "id": "ad-test2-001",
+      "startTime": 3,
+      "endTime": 31,
+      "description": "Pre-roll ad - TFTC episode (00:00:03 - 00:00:31)",
+      "taggerPubkey": "npub1tester2def456",
+      "taggedAt": 1734879728,
+      "confidence": 88
+    },
+    {
+      "id": "ad-test2-002",
+      "startTime": 1632,
+      "endTime": 1759,
+      "description": "Mid-roll sponsor #1 (00:27:12 - 00:29:19)",
+      "taggerPubkey": "npub1tester1abc123",
+      "taggedAt": 1734879800,
+      "confidence": 90
+    },
+    {
+      "id": "ad-test2-003",
+      "startTime": 2569,
+      "endTime": 2689,
+      "description": "Mid-roll sponsor #2 (00:42:49 - 00:44:49)",
+      "taggerPubkey": "npub1tester3ghi789",
+      "taggedAt": 1734879900,
+      "confidence": 85
+    }
+  ],
+  "chapters": []
+}

@@ -6,7 +6,8 @@ import {
   faExpandAlt,
   faVolumeMute,
   faVolumeUp,
-  faCompressAlt
+  faCompressAlt,
+  faForward
 } from '@fortawesome/free-solid-svg-icons'
 import classnames from 'classnames'
 import { PVLink } from '~/components'
@@ -29,6 +30,7 @@ type Props = {
     | 'mute'
     | 'unmute'
     | 'value-enabled'
+    | 'skip-ads'
   children?: any
 }
 
@@ -69,6 +71,9 @@ export const PlayerOptionButton = ({
       break
     case 'unmute':
       icon = faVolumeUp
+      break
+    case 'skip-ads':
+      icon = faForward
       break
     default:
       break
